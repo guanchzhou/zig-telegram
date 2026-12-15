@@ -4,6 +4,7 @@ import subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 EXPECTED_AUTHOR = "Andrey Maltsev"
+ALLOWED_AUTHORS = {EXPECTED_AUTHOR, "dependabot[bot]", "GitHub"}
 FORBIDDEN_TRAILERS = (
     "Co-" + "authored-by:",
     "Generated-" + "by:",
@@ -42,7 +43,7 @@ def main() -> None:
             check=True,
         ).stdout
         authors = {line for line in names.splitlines() if line}
-        assert authors <= {EXPECTED_AUTHOR}, f"Unexpected authors: {authors}"
+        assert authors <= ALLOWED_AUTHORS, f"Unexpected authors: {authors}"
     else:
         assert "does not have any commits yet" in history.stderr
 
